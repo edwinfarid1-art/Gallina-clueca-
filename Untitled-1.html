@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gallinero Interactivo Estable</title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  font-family: sans-serif;
+}
+
+/* Fondo */
+.fondo {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  transition: all 0.5s ease;
+}
+
+/* Ventana */
+.ventana {
+  position: absolute;
+  top: 5vh;
+  right: 5vw;
+  width: 20vw;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+/* Gallinas normales */
+.gallina, .gallinas-lados {
+  position: absolute;
+  left: 50vw;
+  transform: translateX(-50%);
+  transition: all 0.5s ease;
+  z-index: 500;
+}
+.gallina {
+  top: 50vh;
+  width: 35vw;
+  animation: agitar 3s infinite alternate ease-in-out;
+}
+.gallinas-lados {
+  top: 60vh;
+  width: 65vw;
+  animation: agitar-lados 2.5s infinite alternate ease-in-out;
+}
+
+/* Gallina ladrona */
+.ladrona {
+  width: 35vw;
+  display: none;
+  filter: brightness(50%);
+  cursor: pointer;
+  z-index: 800;
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  animation: agitar 3s infinite alternate ease-in-out;
+}
+
+/* Gallinas enojadas */
+.gallinas-enojadas {
+  width: 65vw;
+  position: absolute;
+  left: 50vw;
+  top: 60vh;
+  transform: translateX(-50%);
+  display: none;
+  animation: agitar-lados 1.5s infinite alternate ease-in-out;
+  z-index: 600;
+}
+
+/* Gallina triste */
+.gallina-triste {
+  width: 35vw;
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  display: none;
+  z-index: 500;
+}
+
+/* Plumas */
+.plumas {
+  width: 40vw;
+  display: none;
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  z-index: 550;
+  animation: flotar-plumas 3s infinite alternate ease-in-out;
+  opacity: 1;
+  transition: opacity 2s linear;
+}
+
+/* Animaciones */
+@keyframes agitar {
+  0% { transform: translateX(-50%) translateY(-50%) rotate(0deg); }
+  25% { transform: translateX(-48%) translateY(-52%) rotate(2deg); }
+  50% { transform: translateX(-50%) translateY(-48%) rotate(-2deg); }
+  75% { transform: translateX(-52%) translateY(-52%) rotate(1deg); }
+  100% { transform: translateX(-50%) translateY(-50%) rotate(0deg); }
+}
+@keyframes agitar-lados {
+  0% { transform: translateX(-50%) translateY(-50%) rotate(0deg); }
+  25% { transform: translateX(-50%) translateY(-50%) rotate(1deg); }
+  50% { transform: translateX(-50%) translateY(-50%) rotate(-1deg); }
+  75% { transform: translateX(-50%) translateY(-50%) rotate(1deg); }
+  100% { transform: translateX(-50%) translateY(-50%) rotate(0deg); }
+}
+@keyframes flotar-plumas {
+  0% { transform: translate(-50%, -50%) translate(0vw,0vh) rotate(0deg); }
+  20% { transform: translate(-50%, -50%) translate(1vw,-1vh) rotate(2deg); }
+  40% { transform: translate(-50%, -50%) translate(-1vw,1vh) rotate(-2deg); }
+  60% { transform: translate(-50%, -50%) translate(0.5vw,-0.5vh) rotate(1deg); }
+  80% { transform: translate(-50%, -50%) translate(-0.5vw,0.5vh) rotate(-1deg); }
+  100% { transform: translate(-50%, -50%) translate(0,0) rotate(0deg); }
+}
+</style>
+</head>
+<body>
+
+<!-- Fondo -->
+<img src="Fondo gallinero.png" class="fondo" alt="Fondo">
+
+<!-- Gallinas normales -->
+<img src="Gallina clueca.png" class="gallina" alt="Gallina principal">
+<img src="Gallinas.png" class="gallinas-lados" alt="Gallinas laterales">
+
+<!-- Gallina ladrona -->
+<img src="Gallina clueca ladrona.png" class="ladrona" alt="Gallina ladrona">
+
+<!-- Gallinas enojadas -->
+<img src="Gallinas enojadas.png" class="gallinas-enojadas" alt="Gallinas enojadas">
+
+<!-- Gallina triste -->
+<img src="Gallina clueca triste.png" class="gallina-triste" alt="Gallina triste">
+
+<!-- Plumas -->
+<img src="Plumas.png" class="plumas" alt="Plumas">
+
+<!-- Ventana -->
+<img src="ventana_dia.png" class="ventana" alt="Ventana">
+
+<!-- Audios -->
+<audio id="audioInicio" loop>
+  <source src="sonido gallinas.mp3" type="audio/mpeg">
+</audio>
+<audio id="audioNoche" loop>
+  <source src="sonido noche.mp3" type="audio/mpeg">
+</audio>
+<audio id="audioDiaSinHuevos" loop>
+  <source src="sonido gallinas.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const ventana = document.querySelector('.ventana');
+const fondo = document.querySelector('.fondo');
+const gallina = document.querySelector('.gallina');
+const gallinasLados = document.querySelector('.gallinas-lados');
+const ladrona = document.querySelector('.ladrona');
+const plumas = document.querySelector('.plumas');
+const gallinasEnojadas = document.querySelector('.gallinas-enojadas');
+const gallinaTriste = document.querySelector('.gallina-triste');
+
+const audioInicio = document.getElementById('audioInicio');
+const audioNoche = document.getElementById('audioNoche');
+const audioDiaSinHuevos = document.getElementById('audioDiaSinHuevos');
+
+let esNoche = false;
+let ladronaMoviendose = false;
+let huevosQuitados = false;
+
+// Sonido inicial
+window.addEventListener('load', () => {
+  audioInicio.volume = 0.7;
+  audioInicio.play().catch(() => console.log('Autoplay bloqueado'));
+});
+
+// Click en ventana
+ventana.addEventListener('click', (event) => {
+  event.stopPropagation();
+  if (ladronaMoviendose) return;
+  if (huevosQuitados && !esNoche) return;
+
+  if (!huevosQuitados) {
+    // Noche
+    esNoche = true;
+    ventana.src = 'ventana_noche.png';
+    fondo.src = 'Fondo gallinero noche.png';
+    gallina.style.display = 'none';
+    gallinasLados.style.display = 'none';
+    ladrona.style.display = 'block';
+    plumas.style.display = 'none';
+    audioInicio.pause();
+    audioDiaSinHuevos.pause();
+    audioNoche.play();
+  } else {
+    // Día final
+    esNoche = false;
+    ventana.src = 'ventana_dia.png';
+    fondo.src = 'Fondo gallinero dia sin huevos.png';
+    ladrona.style.display = 'none';
+    gallina.style.display = 'block';
+    gallinasLados.style.display = 'none';
+    plumas.style.display = 'block';
+    plumas.style.opacity = 1;
+    gallinasEnojadas.style.display = 'block';
+    audioNoche.pause();
+    audioDiaSinHuevos.play();
+
+    // Mantener enojadas en su sitio antes de bajar más rápido
+    setTimeout(() => {
+      let posY = 60;
+      let anim = setInterval(() => {
+        posY += 0.8;
+        gallinasEnojadas.style.top = posY + 'vh';
+        if (posY > 120) {
+          clearInterval(anim);
+          gallinasEnojadas.style.display = 'none';
+          plumas.style.opacity = 0;
+          gallina.style.display = 'none';
+          gallinaTriste.style.display = 'block';
+        }
+      }, 50);
+    }, 3000);
+  }
+});
+
+// Movimiento gallina ladrona
+ladrona.addEventListener('click', (event) => {
+  event.stopPropagation();
+  if (ladronaMoviendose) return;
+  ladronaMoviendose = true;
+
+  const posiciones = [
+    { left: '20vw', top: '80vh' },
+    { left: '80vw', top: '95vh' },
+    { left: '20vw', top: '110vh' },
+    { left: '80vw', top: '95vh' },
+    { left: '50vw', top: '70vh' }
+  ];
+
+  let i = 0;
+  function mover() {
+    if (i >= posiciones.length) {
+      fondo.src = 'Fondo gallinero sin huevos.png';
+      ladronaMoviendose = false;
+      huevosQuitados = true;
+      return;
+    }
+    ladrona.style.transition = 'all 0.6s ease-in-out';
+    ladrona.style.left = posiciones[i].left;
+    ladrona.style.top = posiciones[i].top;
+    i++;
+    setTimeout(mover, 700);
+  }
+  mover();
+});
+</script>
+
+</body>
+</html>

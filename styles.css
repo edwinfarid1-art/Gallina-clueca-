@@ -1,0 +1,97 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Fondo */
+.fondo {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
+  transition: all 0.5s ease;
+}
+
+/* Ventana */
+.ventana {
+  position: fixed;
+  top: 5vh;
+  right: 5vw;
+  width: 25vw; /* tamaño mayor */
+  cursor: pointer;
+  z-index: 1000;
+}
+
+/* Gallinas normales */
+.gallina, .gallinas-lados {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: all 0.5s ease;
+}
+.gallina {
+  top: 50vh;
+  left: 50vw;
+  width: 30vw;
+  animation: agitar 3s infinite alternate ease-in-out;
+}
+.gallinas-lados {
+  top: 60vh;
+  left: 50vw;
+  width: 55vw;
+  animation: agitar-lados 2.5s infinite alternate ease-in-out;
+}
+
+/* Gallina ladrona */
+.ladrona {
+  width: 30vw;
+  display: none;
+  filter: brightness(50%);
+  cursor: pointer;
+  z-index: 1000;
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  animation: agitar 3s infinite alternate ease-in-out;
+}
+
+/* Plumas */
+.plumas {
+  width: 40vw;
+  display: none;
+  z-index: 900;
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  animation: flotar-plumas 3s infinite alternate ease-in-out;
+  opacity: 1;
+  transition: opacity 5s linear;
+}
+
+/* Animaciones */
+@keyframes agitar {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  25% { transform: translate(-48%, -52%) rotate(2deg); }
+  50% { transform: translate(-50%, -48%) rotate(-2deg); }
+  75% { transform: translate(-52%, -52%) rotate(1deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+@keyframes agitar-lados {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  25% { transform: translate(-50%, -50%) rotate(1deg); }
+  50% { transform: translate(-50%, -50%) rotate(-1deg); }
+  75% { transform: translate(-50%, -50%) rotate(1deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+@keyframes flotar-plumas {
+  0% { transform: translate(-50%, -50%) translate(0vh,0vw) rotate(0deg); }
+  20% { transform: translate(-50%, -50%) translate(1vw,-1vh) rotate(2deg); }
+  40% { transform: translate(-50%, -50%) translate(-1vw,1vh) rotate(-2deg); }
+  60% { transform: translate(-50%, -50%) translate(0.5vw,-0.5vh) rotate(1deg); }
+  80% { transform: translate(-50%, -50%) translate(-0.5vw,0.5vh) rotate(-1deg); }
+  100% { transform: translate(-50%, -50%) translate(0,0) rotate(0deg); }
+}
